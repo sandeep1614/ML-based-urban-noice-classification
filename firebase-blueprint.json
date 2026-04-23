@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "profiles": {
+      "title": "User Profile",
+      "description": "Stores user display information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "displayName"]
+    },
+    "classifications": {
+      "title": "Noise Classification",
+      "description": "Stores results of urban noise classification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "audioPath": { "type": "string" },
+        "audioDurationSeconds": { "type": "number" },
+        "predictions": { "type": "array" },
+        "primaryLabel": { "type": "string" },
+        "primaryConfidence": { "type": "number" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "notes": { "type": "string" },
+        "category": { "type": "string", "enum": ["transport", "human", "machinery", "nature", "alarm", "music", "domestic", "other"] },
+        "loudness": { "type": "string", "enum": ["quiet", "moderate", "loud", "very_loud"] },
+        "urbanContext": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["primaryLabel", "primaryConfidence", "predictions"]
+    }
+  },
+  "firestore": {
+    "profiles/{userId}": {
+      "schema": "profiles",
+      "description": "User profile document"
+    },
+    "classifications/{classificationId}": {
+      "schema": "classifications",
+      "description": "Noise classification record"
+    }
+  }
+}

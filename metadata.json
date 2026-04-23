@@ -1,0 +1,6 @@
+{
+  "name": "UrbanNoise AI",
+  "description": "Research-grade ML-based Urban Noise Source Classification platform with live audio analysis and dashboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["Audio Classification", "Gemini AI", "Real-time Monitoring"]
+}
